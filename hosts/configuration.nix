@@ -46,7 +46,7 @@
   networking.firewall.allowedTCPPorts = [ 3000 7777 3773 ];
 
   # Set your time zone.
-  time.timeZone = "America/Vancouver";
+  time.timeZone = "America/Toronto";
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_CA.UTF-8";
