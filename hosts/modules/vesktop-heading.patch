@@ -1,0 +1,171 @@
+From f754878bb6d8f632b08307a6b23bf5d9a65cd726 Mon Sep 17 00:00:00 2001
+From: Nuckyz <61953774+Nuckyz@users.noreply.github.com>
+Date: Fri, 30 Oct 2026 12:39:08 -0300
+Subject: [PATCH] Adapt to new Heading from Vencord (#1380)
+
+---
+ src/renderer/components/ScreenSharePicker.tsx | 29 ++++++++++++++-----
+ .../components/SimpleErrorBoundary.tsx        |  4 +--
+ .../settings/OutdatedVesktopWarning.tsx       |  4 +--
+ .../settings/WebRTCIPHandlingPolicyPicker.tsx |  4 ++-
+ .../settings/WindowsTransparencyControls.tsx  |  4 ++-
+ 5 files changed, 31 insertions(+), 14 deletions(-)
+
+diff --git a/src/renderer/components/ScreenSharePicker.tsx b/src/renderer/components/ScreenSharePicker.tsx
+index 69d8d635c..b7a97e3bc 100644
+--- a/src/renderer/components/ScreenSharePicker.tsx
++++ b/src/renderer/components/ScreenSharePicker.tsx
+@@ -13,7 +13,6 @@ import {
+     CogWheel,
+     FormSwitch,
+     Heading,
+-    HeadingTertiary,
+     Margins,
+     Paragraph,
+     RestartIcon,
+@@ -385,18 +384,24 @@ function StreamSettingsUi({
+ 
+     return (
+         <div>
+-            <HeadingTertiary className={Margins.bottom8}>What you're streaming</HeadingTertiary>
++            <Heading tag="h4" className={Margins.bottom8}>
++                What you're streaming
++            </Heading>
+             <Card className={cl("card", "preview")}>
+                 <img src={thumb} alt="" className={cl(isLinux ? "preview-img-linux" : "preview-img")} />
+                 <Paragraph>{source.name}</Paragraph>
+             </Card>
+ 
+-            <HeadingTertiary className={Margins.bottom8}>Stream Settings</HeadingTertiary>
++            <Heading tag="h4" className={Margins.bottom8}>
++                Stream Settings
++            </Heading>
+ 
+             <Card className={cl("card")}>
+                 <div className={cl("quality")}>
+                     <section className={cl("quality-section")}>
+-                        <Heading tag="h5">Resolution</Heading>
++                        <Heading tag="h5" className={Margins.bottom8}>
++                            Resolution
++                        </Heading>
+                         <OptionRadio
+                             options={StreamResolutions}
+                             settings={qualitySettings}
+@@ -406,7 +411,9 @@ function StreamSettingsUi({
+                     </section>
+ 
+                     <section className={cl("quality-section")}>
+-                        <Heading tag="h5">Frame Rate</Heading>
++                        <Heading tag="h5" className={Margins.bottom8}>
++                            Frame Rate
++                        </Heading>
+                         <OptionRadio
+                             options={StreamFps}
+                             settings={qualitySettings}
+@@ -417,7 +424,9 @@ function StreamSettingsUi({
+                 </div>
+                 <div className={cl("quality")}>
+                     <section className={cl("quality-section")}>
+-                        <Heading tag="h5">Content Type</Heading>
++                        <Heading tag="h5" className={Margins.bottom8}>
++                            Content Type
++                        </Heading>
+                         <div>
+                             <OptionRadio
+                                 options={["motion", "detail"]}
+@@ -637,7 +646,9 @@ function AudioSourcePickerLinux({
+         <>
+             <div className={cl("audio-sources")}>
+                 <section>
+-                    <Heading tag="h5">{loading ? "Loading Sources..." : "Audio Sources"}</Heading>
++                    <Heading tag="h5" className={Margins.bottom8}>
++                        {loading ? "Loading Sources..." : "Audio Sources"}
++                    </Heading>
+                     <SimpleErrorBoundary>
+                         <Select
+                             options={allSources.map(({ name, value }) => ({
+@@ -656,7 +667,9 @@ function AudioSourcePickerLinux({
+                 </section>
+                 {includeSources === "Entire System" && (
+                     <section>
+-                        <Heading tag="h5">Exclude Sources</Heading>
++                        <Heading tag="h5" className={Margins.bottom8}>
++                            Exclude Sources
++                        </Heading>
+                         <SimpleErrorBoundary>
+                             <Select
+                                 options={allSources
+diff --git a/src/renderer/components/SimpleErrorBoundary.tsx b/src/renderer/components/SimpleErrorBoundary.tsx
+index 7ec020fb9..48647000e 100644
+--- a/src/renderer/components/SimpleErrorBoundary.tsx
++++ b/src/renderer/components/SimpleErrorBoundary.tsx
+@@ -4,7 +4,7 @@
+  * SPDX-License-Identifier: GPL-3.0-or-later
+  */
+ 
+-import { Card, ErrorBoundary, HeadingTertiary, Paragraph, TextButton } from "@vencord/types/components";
++import { Card, ErrorBoundary, Heading, Paragraph, TextButton } from "@vencord/types/components";
+ import { FluxDispatcher, InviteActions } from "@vencord/types/webpack/common";
+ import type { PropsWithChildren } from "react";
+ 
+@@ -30,7 +30,7 @@ async function openSupportChannel() {
+ function Fallback() {
+     return (
+         <Card variant="danger">
+-            <HeadingTertiary>Something went wrong.</HeadingTertiary>
++            <Heading tag="h4">Something went wrong.</Heading>
+             <Paragraph>
+                 Please make sure Vencord and Vesktop are fully up to date. You can get help in our{" "}
+                 <TextButton variant="link" onClick={openSupportChannel}>
+diff --git a/src/renderer/components/settings/OutdatedVesktopWarning.tsx b/src/renderer/components/settings/OutdatedVesktopWarning.tsx
+index 146d9a112..bb8cb3f74 100644
+--- a/src/renderer/components/settings/OutdatedVesktopWarning.tsx
++++ b/src/renderer/components/settings/OutdatedVesktopWarning.tsx
+@@ -4,7 +4,7 @@
+  * SPDX-License-Identifier: GPL-3.0-or-later
+  */
+ 
+-import { Button, Card, HeadingTertiary, Paragraph } from "@vencord/types/components";
++import { Button, Card, Heading, Paragraph } from "@vencord/types/components";
+ import { useAwaiter } from "@vencord/types/utils";
+ 
+ import { cl } from "./Settings";
+@@ -16,7 +16,7 @@ export function OutdatedVesktopWarning() {
+ 
+     return (
+         <Card variant="warning" className={cl("updater-card")}>
+-            <HeadingTertiary>Your Vesktop is outdated!</HeadingTertiary>
++            <Heading tag="h4">Your Vesktop is outdated!</Heading>
+             <Paragraph>Staying up to date is important for security and stability.</Paragraph>
+ 
+             <Button onClick={() => VesktopNative.app.openUpdater()} variant="secondary">
+diff --git a/src/renderer/components/settings/WebRTCIPHandlingPolicyPicker.tsx b/src/renderer/components/settings/WebRTCIPHandlingPolicyPicker.tsx
+index f49621c6a..2d270e314 100644
+--- a/src/renderer/components/settings/WebRTCIPHandlingPolicyPicker.tsx
++++ b/src/renderer/components/settings/WebRTCIPHandlingPolicyPicker.tsx
+@@ -14,7 +14,9 @@ export const WebRTCIPHandlingPolicyPicker: SettingsComponent = ({ settings }) =>
+     return (
+         <SimpleErrorBoundary>
+             <div>
+-                <Heading tag="h5">WebRTC IP Handling Policy</Heading>
++                <Heading tag="h5" className={Margins.bottom8}>
++                    WebRTC IP Handling Policy
++                </Heading>
+                 <Paragraph className={Margins.bottom8}>
+                     Changing this may help with voice connection issues on some networks, most notably VPNs like
+                     Tailscale.
+diff --git a/src/renderer/components/settings/WindowsTransparencyControls.tsx b/src/renderer/components/settings/WindowsTransparencyControls.tsx
+index 34cd84eac..a974960ec 100644
+--- a/src/renderer/components/settings/WindowsTransparencyControls.tsx
++++ b/src/renderer/components/settings/WindowsTransparencyControls.tsx
+@@ -16,7 +16,9 @@ export const WindowsTransparencyControls: SettingsComponent = ({ settings }) =>
+ 
+     return (
+         <div>
+-            <Heading tag="h5">Transparency Options</Heading>
++            <Heading tag="h5" className={Margins.bottom8}>
++                Transparency Options
++            </Heading>
+             <Paragraph className={Margins.bottom8}>
+                 Requires a full restart. You will need a theme that supports transparency for this to work.
+             </Paragraph>
