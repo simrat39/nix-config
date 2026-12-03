@@ -20,6 +20,7 @@ in
     ./modules/zoxide.nix
     ./modules/xdg.nix
     ./modules/zsh.nix
+    ./modules/ssh.nix
     ./modules/nvim/nvim.nix
     ./modules/vscode.nix
     ./modules/spicetify.nix

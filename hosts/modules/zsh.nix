@@ -12,6 +12,7 @@
       cat = "bat";
       cd = "z";
       ns = "nix-shell --run zsh";
+      eagleprod = "kitten ssh eagleprod";
     };
 
     # ponytail: single dir-local alias hardcoded; generalize to a .zsh-aliases loader if more dirs need this
