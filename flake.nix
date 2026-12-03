@@ -57,6 +57,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # upstream zeronsh/zeron has no flake.nix; built from source in hosts/modules/zeron.nix
+    zeron = {
+      url = "github:zeronsh/zeron";
+      flake = false;
+    };
+
     tidaLuna = {
       url = "github:Inrixia/TidaLuna";
       # its pnpm fetcherVersion=3 breaks on newer nixpkgs; keep its own pin
