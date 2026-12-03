@@ -1,0 +1,143 @@
+diff --git a/linux/librepods-ctl.cpp b/linux/librepods-ctl.cpp
+index 71c32ce..e95c971 100644
+--- a/linux/librepods-ctl.cpp
++++ b/linux/librepods-ctl.cpp
+@@ -11,7 +11,9 @@ int main(int argc, char *argv[]) {
+                             << "  noise:off           Disable noise control\n"
+                             << "  noise:anc           Enable Active Noise Cancellation\n"
+                             << "  noise:transparency  Enable Transparency mode\n"
+-                            << "  noise:adaptive      Enable Adaptive mode\n";
++                            << "  noise:adaptive      Enable Adaptive mode\n"
++                            << "  ca:on               Enable Conversational Awareness\n"
++                            << "  ca:off              Disable Conversational Awareness\n";
+         return 1;
+     }
+ 
+diff --git a/linux/main.cpp b/linux/main.cpp
+index 7b1826b..e6dbf18 100644
+--- a/linux/main.cpp
++++ b/linux/main.cpp
+@@ -16,6 +16,11 @@
+ #include <QLibraryInfo>
+ #include <QDir>
+ #include <QStandardPaths>
++#include <QJsonDocument>
++#include <QJsonObject>
++#include <QSaveFile>
++#include <QDateTime>
++#include <QMetaEnum>
+ 
+ #include "airpods_packets.h"
+ #include "logger.h"
+@@ -72,6 +77,26 @@ public:
+         connect(trayManager, &TrayIconManager::notificationsEnabledChanged, this, &AirPodsTrayApp::saveNotificationsEnabled);
+         connect(trayManager, &TrayIconManager::notificationsEnabledChanged, this, &AirPodsTrayApp::notificationsEnabledChanged);
+ 
++        // Export device state to $XDG_RUNTIME_DIR/librepods/status.json for external widgets
++        m_statusTimer = new QTimer(this);
++        m_statusTimer->setSingleShot(true);
++        m_statusTimer->setInterval(50);
++        connect(m_statusTimer, &QTimer::timeout, this, &AirPodsTrayApp::writeStatusFile);
++        auto scheduleStatus = [this]() { m_statusTimer->start(); };
++        connect(this, &AirPodsTrayApp::airPodsStatusChanged, this, scheduleStatus);
++        connect(m_deviceInfo, &DeviceInfo::batteryStatusChanged, this, scheduleStatus);
++        connect(m_deviceInfo->getBattery(), &Battery::batteryStatusChanged, this, scheduleStatus);
++        connect(m_deviceInfo, &DeviceInfo::noiseControlModeChanged, this, scheduleStatus);
++        connect(m_deviceInfo, &DeviceInfo::conversationalAwarenessChanged, this, scheduleStatus);
++        connect(m_deviceInfo, &DeviceInfo::adaptiveNoiseLevelChanged, this, scheduleStatus);
++        connect(m_deviceInfo, &DeviceInfo::oneBudANCModeChanged, this, scheduleStatus);
++        connect(m_deviceInfo, &DeviceInfo::hearingAidEnabledChanged, this, scheduleStatus);
++        connect(m_deviceInfo, &DeviceInfo::deviceNameChanged, this, scheduleStatus);
++        connect(m_deviceInfo, &DeviceInfo::modelChanged, this, scheduleStatus);
++        connect(m_deviceInfo, &DeviceInfo::primaryChanged, this, scheduleStatus);
++        connect(m_deviceInfo, &DeviceInfo::bluetoothAddressChanged, this, scheduleStatus);
++        scheduleStatus();
++
+         // Initialize MediaController and connect signals
+         mediaController = new MediaController(this);
+         connect(mediaController, &MediaController::mediaStateChanged, this, &AirPodsTrayApp::handleMediaStateChange);
+@@ -442,6 +467,55 @@ public slots:
+     }
+ 
+ private slots:
++    void writeStatusFile()
++    {
++        const QString dir = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + "/librepods";
++        QDir().mkpath(dir);
++
++        Battery *battery = m_deviceInfo->getBattery();
++        auto component = [battery](Battery::Component c) {
++            const Battery::BatteryState st = battery->getState(c);
++            return QJsonObject{
++                {"level", st.level},
++                {"charging", st.status == Battery::BatteryStatus::Charging},
++                {"available", st.status != Battery::BatteryStatus::Disconnected},
++            };
++        };
++
++        static const char *modes[] = {"off", "anc", "transparency", "adaptive"};
++        const int mode = m_deviceInfo->noiseControlModeInt();
++
++        QJsonObject root{
++            {"connected", areAirpodsConnected()},
++            {"name", m_deviceInfo->deviceName()},
++            {"model", QString(QMetaEnum::fromType<AirPodsModel>().valueToKey(static_cast<int>(m_deviceInfo->model())))},
++            {"modelNumber", m_deviceInfo->modelNumber()},
++            {"address", m_deviceInfo->bluetoothAddress()},
++            {"battery", QJsonObject{
++                {"left", component(Battery::Component::Left)},
++                {"right", component(Battery::Component::Right)},
++                {"case", component(Battery::Component::Case)},
++                {"headset", component(Battery::Component::Headset)},
++            }},
++            {"inEar", QJsonObject{
++                {"left", m_deviceInfo->isLeftPodInEar()},
++                {"right", m_deviceInfo->isRightPodInEar()},
++            }},
++            {"noiseControl", (mode >= 0 && mode <= 3) ? modes[mode] : "unknown"},
++            {"conversationalAwareness", m_deviceInfo->conversationalAwareness()},
++            {"adaptiveNoiseLevel", m_deviceInfo->adaptiveNoiseLevel()},
++            {"oneBudANC", m_deviceInfo->oneBudANCMode()},
++            {"hearingAid", m_deviceInfo->hearingAidEnabled()},
++            {"updated", QDateTime::currentSecsSinceEpoch()},
++        };
++
++        QSaveFile file(dir + "/status.json");
++        if (file.open(QIODevice::WriteOnly)) {
++            file.write(QJsonDocument(root).toJson(QJsonDocument::Compact));
++            file.commit();
++        }
++    }
++
+     void onTrayIconActivated()
+     {
+         QQuickWindow *window = qobject_cast<QQuickWindow *>(
+@@ -971,6 +1045,7 @@ signals:
+     void hearingAidEnabledChanged(bool enabled);
+ 
+ private:
++    QTimer *m_statusTimer = nullptr;
+     QBluetoothSocket *socket = nullptr;
+     QBluetoothSocket *phoneSocket = nullptr;
+     QByteArray lastBatteryStatus;
+@@ -1101,6 +1176,12 @@ int main(int argc, char *argv[]) {
+             else if (msg == "noise:adaptive") {
+                 trayApp->setNoiseControlModeInt(3);
+             }
++            else if (msg == "ca:on") {
++                trayApp->setConversationalAwareness(true);
++            }
++            else if (msg == "ca:off") {
++                trayApp->setConversationalAwareness(false);
++            }
+             else
+             {
+                 LOG_ERROR("Unknown message received: " << msg);
+@@ -1131,6 +1212,7 @@ int main(int argc, char *argv[]) {
+         QFile stale("/tmp/app_server");
+         if (stale.exists())
+             stale.remove();
++        QFile::remove(QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + "/librepods/status.json");
+     });
+     return app.exec();
+ }

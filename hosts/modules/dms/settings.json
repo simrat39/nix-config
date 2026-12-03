@@ -353,11 +353,7 @@
       "leftWidgets": [
         "launcherButton",
         "workspaceSwitcher",
-        "focusedWindow",
-        {
-          "id": "weather",
-          "enabled": true
-        }
+        "focusedWindow"
       ],
       "centerWidgets": [
         {
@@ -396,6 +392,10 @@
         },
         {
           "id": "notificationButton",
+          "enabled": true
+        },
+        {
+          "id": "airpods",
           "enabled": true
         },
         {

@@ -1,0 +1,13 @@
+{
+    "id": "airpods",
+    "name": "AirPods",
+    "description": "AirPods battery, ear detection and noise control via LibrePods",
+    "version": "1.0.0",
+    "author": "simrat39",
+    "type": "widget",
+    "capabilities": ["dankbar-widget"],
+    "component": "./AirPodsWidget.qml",
+    "icon": "earbuds",
+    "requires": ["librepods"],
+    "permissions": ["settings_read"]
+}

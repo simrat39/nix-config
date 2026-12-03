@@ -24,6 +24,7 @@ in
     ./modules/vscode.nix
     ./modules/spicetify.nix
     ./modules/dms/dms.nix
+    ./modules/librepods/librepods.nix
     ./modules/synara.nix
     ./modules/orca.nix
   ];
