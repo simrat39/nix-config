@@ -1,8 +1,8 @@
 { config, lib, pkgs, inputs, ... }:
 
 let
-  firebase-tools-node20 = pkgs.firebase-tools.override {
-    buildNpmPackage = pkgs.buildNpmPackage.override { nodejs = pkgs.nodejs_20; };
+  firebase-tools-node22 = pkgs.firebase-tools.override {
+    buildNpmPackage = pkgs.buildNpmPackage.override { nodejs = pkgs.nodejs_22; };
   };
 in
 {
@@ -67,7 +67,7 @@ in
     dust
     graphviz
 
-    ruby_3_3
+    ruby
     gcc
     gnumake
 
@@ -80,12 +80,11 @@ in
     android-studio
     flutter
     firefox
-    inputs.tidaLuna.packages.${pkgs.stdenv.hostPlatform.system}.default
     nautilus
     eog
     electron-bin
 
-    firebase-tools-node20
+    firebase-tools-node22
     stremio-linux-shell
 
     opencode
