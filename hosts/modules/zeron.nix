@@ -16,7 +16,7 @@ let
 
     nativeBuildInputs = with pkgs; [ pkg-config cmake perl rustPlatform.bindgenHook autoPatchelfHook wrapGAppsHook3 ];
     buildInputs = with pkgs; [
-      openssl sqlite zstd zlib alsa-lib fontconfig freetype
+      openssl sqlite zstd zlib alsa-lib fontconfig freetype libgit2
       libxkbcommon wayland libxcb libx11
       glib gtk3 webkitgtk_4_1 libsoup_3 json-glib onnxruntime
     ];
