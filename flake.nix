@@ -56,12 +56,6 @@
       url = "github:omarcresp/t3code-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # upstream zeronsh/zeron has no flake.nix; built from source in hosts/modules/zeron.nix
-    zeron = {
-      url = "github:zeronsh/zeron";
-      flake = false;
-    };
   };
 
   outputs = { self, nixpkgs, home-manager, niri, dms, lanzaboote, claude-code, nixcord, stylix, nix-vscode-extensions, spicetify-nix, claude-desktop, ... }@inputs:

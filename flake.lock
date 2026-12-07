@@ -662,8 +662,7 @@
         "nixpkgs": "nixpkgs_3",
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix",
-        "t3code": "t3code",
-        "zeron": "zeron"
+        "t3code": "t3code"
       }
     },
     "rust-overlay": {
@@ -923,22 +922,6 @@
       "original": {
         "owner": "Supreeeme",
         "repo": "xwayland-satellite",
-        "type": "github"
-      }
-    },
-    "zeron": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796537428,
-        "narHash": "sha256-J2EBnZVIg2jjhYs9Qsqdp5WUlexDMPv5dHzpSRpqYVo=",
-        "owner": "zeronsh",
-        "repo": "zeron",
-        "rev": "7447166bbaa7c604a410d13b35a3791c4e201221",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zeronsh",
-        "repo": "zeron",
         "type": "github"
       }
     }
