@@ -16,6 +16,8 @@ let
     alsa-lib
     libpulseaudio
     pam
+    pipewire # Wayland screen sharing
+    webkitgtk_4_1 # embedded web views
   ];
 
   tern = pkgs.stdenv.mkDerivation {
