@@ -29,6 +29,7 @@ in
     ./modules/synara.nix
     ./modules/orca.nix
     ./modules/tern.nix
+    ./modules/omp.nix
   ];
 
   # Home Manager needs a bit of information about you and the paths it should
