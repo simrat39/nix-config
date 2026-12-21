@@ -41,7 +41,8 @@ let
       install -Dm644 LICENSE $out/share/licenses/tern/LICENSE
       wrapProgram $out/bin/tern \
         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
-        --prefix GIO_EXTRA_MODULES : ${pkgs.glib-networking}/lib/gio/modules
+        --prefix GIO_EXTRA_MODULES : ${pkgs.glib-networking}/lib/gio/modules \
+        --prefix PATH : ${lib.makeBinPath [ pkgs.bubblewrap ]} # WebKit's page sandbox
       runHook postInstall
     '';
 
