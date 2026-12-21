@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "ardia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797842740,
+        "narHash": "sha256-+N5zKzivm8jCkU15RryMN0yz8na2Q+fBjMPG8fXgpUI=",
+        "owner": "ardia-browser",
+        "repo": "ardia",
+        "rev": "fe332e0ab2a29f14b70ee0794c291aa42d402e7b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ardia-browser",
+        "repo": "ardia",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -651,6 +671,7 @@
     },
     "root": {
       "inputs": {
+        "ardia": "ardia",
         "claude-code": "claude-code",
         "claude-desktop": "claude-desktop",
         "dms": "dms",
