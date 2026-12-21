@@ -16,11 +16,6 @@
     extraPackages = with pkgs; [
       # AMD GPU drivers (RADV is enabled by default)
       rocmPackages.clr.icd
-
-      # Video acceleration
-      libva
-      libvdpau-va-gl
-      libva-vdpau-driver
     ];
   };
 
@@ -51,12 +46,6 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_CA.UTF-8";
 
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -65,7 +54,6 @@
     isNormalUser = true;
     description = "Simrat Grewal";
     extraGroups = [ "networkmanager" "wheel" "kvm" "video" "docker" ];
-    packages = with pkgs; [];
     shell = pkgs.zsh;
   };
 
@@ -74,7 +62,6 @@
   environment.systemPackages = with pkgs; [
     sbctl
     efibootmgr
-    gruvbox-plus-icons
     claude-desktop
     winboat
     freerdp
@@ -98,7 +85,6 @@
     }))
 
     # GPU/Graphics utilities
-    mesa
     vulkan-tools
     mesa-demos
 
