@@ -28,6 +28,7 @@ in
     ./modules/librepods/librepods.nix
     ./modules/synara.nix
     ./modules/orca.nix
+    ./modules/tern.nix
   ];
 
   # Home Manager needs a bit of information about you and the paths it should
