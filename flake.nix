@@ -56,6 +56,11 @@
       url = "github:omarcresp/t3code-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # WPE WebKit for tern's web pages (not in nixpkgs). No nixpkgs follows on
+    # purpose: its own pin matches the nix-wpe-webkit Cachix cache, so it
+    # downloads instead of compiling WebKit.
+    nix-wpe-webkit.url = "github:eval-exec/nix-wpe-webkit";
   };
 
   outputs = { self, nixpkgs, home-manager, niri, dms, lanzaboote, claude-code, nixcord, stylix, nix-vscode-extensions, spicetify-nix, claude-desktop, ... }@inputs:

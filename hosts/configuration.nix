@@ -38,6 +38,8 @@
   '';
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.extra-substituters = [ "https://nix-wpe-webkit.cachix.org" ];
+  nix.settings.extra-trusted-public-keys = [ "nix-wpe-webkit.cachix.org-1:ItCjHkz1Y5QcwqI9cTGNWHzcox4EqcXqKvOygxpwYHE=" ];
 
   # Enable networking
   networking.networkmanager.enable = true;
