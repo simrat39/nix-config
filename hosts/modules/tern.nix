@@ -40,7 +40,8 @@ let
       install -Dm755 tern $out/bin/tern
       install -Dm644 LICENSE $out/share/licenses/tern/LICENSE
       wrapProgram $out/bin/tern \
-        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs}
+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
+        --prefix GIO_EXTRA_MODULES : ${pkgs.glib-networking}/lib/gio/modules
       runHook postInstall
     '';
 
