@@ -296,6 +296,20 @@ window-rule {
     open-floating true
 }
 
+// Float browser popups (OAuth/sign-in windows, extension popups) and common
+// parentless dialogs. Real dialogs with a parent already float on their own;
+// these are plain toplevels, so the title is the only thing to match on.
+// open-* rules are checked once, when the window first opens.
+window-rule {
+    match title=r#"(?i)^(sign ?in|log ?in|login|authori[sz]e|authenticate|verify|connect)\b"#
+    match title=r#"^Extension: "#
+    match title=r#"(?i)^(open|save)( file| as| folder)?$"#
+    match title=r#"(?i)^(file upload|choose files?|select files?)$"#
+    open-floating true
+    default-column-width { proportion 0.4; }
+    default-window-height { proportion 0.7; }
+}
+
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {
