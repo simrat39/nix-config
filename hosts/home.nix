@@ -88,6 +88,7 @@ in
     localtunnel
     tcpdump
     stripe-cli
+    sentry-cli
 
     just
     lsof
